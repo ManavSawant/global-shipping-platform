@@ -1,10 +1,14 @@
 package com.MNS.global_shipping_platform.sailing.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDateTime;
 
 
-public record SailingRequest(String sailingNumber,
-                             LocalDateTime departureTime,
-                             LocalDateTime arrivalTime
+public record SailingRequest(
+        @NotBlank String sailingNumber,
+        @NotNull LocalDateTime departureTime,
+        @NotNull LocalDateTime arrivalTime
 ) {
 }
