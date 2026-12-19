@@ -45,6 +45,6 @@ public class AdminSeeder implements CommandLineRunner {
 
         userRepository.save(user);
 
-        System.out.println("ADMIN user created" + adminEmail);
+        System.out.println("ADMIN user created: " + adminEmail);
     }
 }

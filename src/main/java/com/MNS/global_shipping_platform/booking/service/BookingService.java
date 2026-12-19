@@ -93,12 +93,17 @@ public class BookingService {
 
         Port destinationPort = portRepository.findById(bookingRequest.destinationPortId())
                 .orElseThrow(()-> new PortNotFoundException("Destination Port Not Found"));
+
         if(originPort.getId().equals(destinationPort.getId())) {
-            throw new PortNotFoundException("Origin Port and Destination Port are the same");
+            throw new InvalidBookingException("Origin Port and Destination Port cannot be the same");
         }
 
         if(bookingRequest.cargoWeight() <= 0 ){
             throw new InvalidBookingException("Cargo weight must be greater than 0");
+        }
+
+        if (bookingRequest.containerSize() != 20 && bookingRequest.containerSize() != 40) {
+            throw new InvalidBookingException("Container size must be 20 or 40");
         }
 
         if (bookingRequest.numberOfContainers() <= 0) {

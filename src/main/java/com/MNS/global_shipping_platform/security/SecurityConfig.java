@@ -33,17 +33,19 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                        "/api/v1/auth/register",
-                                "/api/v1/auth/login"
-                        )
+                        .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login")
                         .permitAll()
-
                         .anyRequest()
                         .authenticated()
                 )
-
-                .addFilterBefore(
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            response.setContentType("application/json");
+                            response.getWriter().write(
+                                    "{\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Missing or invalid token\"}");
+                        }))
+                .addFilterBefore(                      // ← must still be here
                         jwtAuthFilter,
                         UsernamePasswordAuthenticationFilter.class
                 );

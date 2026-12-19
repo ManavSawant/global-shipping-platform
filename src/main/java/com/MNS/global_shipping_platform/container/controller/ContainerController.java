@@ -3,7 +3,8 @@ package com.MNS.global_shipping_platform.container.controller;
 import com.MNS.global_shipping_platform.container.Dto.ContainerRequest;
 import com.MNS.global_shipping_platform.container.Dto.ContainerResponse;
 import com.MNS.global_shipping_platform.container.service.ContainerService;
-import com.MNS.global_shipping_platform.container.entity.ContainerUpdateRequest;
+import com.MNS.global_shipping_platform.container.Dto.ContainerUpdateRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -22,7 +23,7 @@ public class ContainerController {
     @PostMapping
     @PreAuthorize("hasAnyRole('OPERATOR','ADMIN')")
     public ContainerResponse createContainer(
-            @RequestBody ContainerRequest request) {
+             @Valid @RequestBody ContainerRequest request) {
 
         return containerService.createContainer(request);
     }
@@ -53,7 +54,7 @@ public class ContainerController {
     @PutMapping("/{containerId}")
     @PreAuthorize("hasAnyRole('OPERATOR','ADMIN')")
     public ContainerResponse updateContainer(
-            @PathVariable UUID containerId,
+            @Valid @PathVariable UUID containerId,
             @RequestBody ContainerUpdateRequest request) {
 
         return containerService.updateContainer(

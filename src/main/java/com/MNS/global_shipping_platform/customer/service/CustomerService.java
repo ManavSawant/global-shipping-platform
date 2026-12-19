@@ -65,8 +65,13 @@ public class CustomerService {
                 new UsernameNotFoundException(
                         "No Customer found with email: " + email));
 
-        if(user.getRole() == UserRole.CUSTOMER && !customer.getUser().getId().equals(user.getId())) {
-            throw new AccessDeniedException("Your are not allowed to access this customer");
+        if(user.getRole() == UserRole.CUSTOMER &&
+                (customer.getUser()== null ||
+                        !customer.getUser().getId().equals(user.getId()))) {
+
+            throw new AccessDeniedException(
+                    "Your are not allowed to access this customer"
+            );
         }
 
         return mapToResponseDTO(customer);
@@ -85,8 +90,13 @@ public class CustomerService {
 
         User user = userRepository.findByEmail(email).orElseThrow(() ->new UsernameNotFoundException("No User found with email: " + email));
 
-        if(user.getRole() == UserRole.CUSTOMER && !customer.getUser().getId().equals(user.getId())) {
-            throw new AccessDeniedException("Your are not allowed to access this customer");
+        if(user.getRole() == UserRole.CUSTOMER &&
+                (customer.getUser()== null ||
+                        !customer.getUser().getId().equals(user.getId()))) {
+
+            throw new AccessDeniedException(
+                    "Your are not allowed to access this customer"
+            );
         }
 
 

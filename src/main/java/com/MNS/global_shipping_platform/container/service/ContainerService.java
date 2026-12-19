@@ -8,7 +8,7 @@ import com.MNS.global_shipping_platform.container.ContainerStatus;
 import com.MNS.global_shipping_platform.container.Dto.ContainerRequest;
 import com.MNS.global_shipping_platform.container.Dto.ContainerResponse;
 import com.MNS.global_shipping_platform.container.entity.Container;
-import com.MNS.global_shipping_platform.container.entity.ContainerUpdateRequest;
+import com.MNS.global_shipping_platform.container.Dto.ContainerUpdateRequest;
 import com.MNS.global_shipping_platform.container.repository.ContainerRepository;
 import com.MNS.global_shipping_platform.exception.booking.BookingNotFoundException;
 import com.MNS.global_shipping_platform.exception.booking.InvalidBookingException;

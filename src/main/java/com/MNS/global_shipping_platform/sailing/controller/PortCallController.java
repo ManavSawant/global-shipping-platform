@@ -3,6 +3,7 @@ package com.MNS.global_shipping_platform.sailing.controller;
 import com.MNS.global_shipping_platform.sailing.service.PortCallService;
 import com.MNS.global_shipping_platform.sailing.dto.PortCallRequest;
 import com.MNS.global_shipping_platform.sailing.dto.PortCallResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class PortCallController {
     @PostMapping
     @PreAuthorize("hasAnyRole('OPERATOR', 'ADMIN')")
     public PortCallResponse createPortCall(
-            @RequestBody PortCallRequest portCallRequest) {
+            @Valid @RequestBody PortCallRequest portCallRequest) {
 
         return portCallService.createPortCall(portCallRequest);
     }

@@ -4,6 +4,7 @@ import com.MNS.global_shipping_platform.booking.dto.BookingRequest;
 import com.MNS.global_shipping_platform.booking.dto.BookingResponse;
 import com.MNS.global_shipping_platform.booking.dto.BookingUpdateRequest;
 import com.MNS.global_shipping_platform.booking.service.BookingService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -22,7 +23,7 @@ public class BookingController {
     @PreAuthorize("hasRole('CUSTOMER')")
     @PostMapping
     public BookingResponse createBooking(
-            @RequestBody BookingRequest bookingRequest,
+             @Valid @RequestBody BookingRequest bookingRequest,
             Authentication authentication) {
 
         return bookingService.createBooking(
@@ -53,7 +54,7 @@ public class BookingController {
     @PreAuthorize("hasRole('CUSTOMER')")
     @PatchMapping("/{id}")
     public BookingResponse updateBooking(
-            @PathVariable UUID id,
+             @Valid @PathVariable UUID id,
             @RequestBody BookingUpdateRequest updateRequest,
             Authentication authentication) {
 
